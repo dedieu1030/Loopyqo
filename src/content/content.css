@@ -1,0 +1,337 @@
+/* ═══════════════════════════════════════════════════════
+   Loopyqo — Content Script Styles
+   Matches YouTube dark theme + Shadcn Maia/Stone tokens
+   ═══════════════════════════════════════════════════════ */
+
+/* ─── Font — system stack only (external imports blocked by YouTube CSP) ─── */
+
+/* ─── Variables (Shadcn Maia Stone dark) ─── */
+:root {
+  --loopyqo-bg: rgba(28, 25, 23, 0.85);
+  --loopyqo-bg-solid: #1c1917;
+  --loopyqo-fg: #e7e5e4;
+  --loopyqo-fg-muted: #a8a29e;
+  --loopyqo-border: rgba(255, 255, 255, 0.1);
+  --loopyqo-accent: #4ade80;
+  --loopyqo-accent-dim: rgba(74, 222, 128, 0.3);
+  --loopyqo-accent-hover: #22c55e;
+  --loopyqo-danger: #f87171;
+  --loopyqo-primary: #d6d3d1;
+  --loopyqo-primary-hover: #e7e5e4;
+  --loopyqo-input-bg: rgba(255, 255, 255, 0.08);
+  --loopyqo-input-border: rgba(255, 255, 255, 0.12);
+  --loopyqo-radius: 6px;
+  --loopyqo-font: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+  --loopyqo-transition: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── Control Bar ─── */
+.loopyqo-bar {
+  position: relative;
+  z-index: 60;
+  width: 100%;
+  padding: 0;
+  margin-top: 16px;
+  /* Space from video */
+  margin-bottom: 12px;
+  font-family: var(--loopyqo-font);
+  font-size: 12px;
+  color: var(--loopyqo-fg);
+  box-sizing: border-box;
+  pointer-events: all;
+}
+
+.loopyqo-bar * {
+  box-sizing: border-box;
+}
+
+.loopyqo-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+  background: var(--loopyqo-bg);
+  border: 1px solid var(--loopyqo-border);
+  border-radius: 16px;
+  /* Rounded corners */
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* ─── Groups ─── */
+.loopyqo-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.loopyqo-center {
+  flex-shrink: 0;
+}
+
+/* ─── Buttons ─── */
+.loopyqo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 28px;
+  min-width: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--loopyqo-border);
+  border-radius: var(--loopyqo-radius);
+  background: var(--loopyqo-input-bg);
+  color: var(--loopyqo-fg);
+  font-family: var(--loopyqo-font);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--loopyqo-transition);
+  outline: none;
+  white-space: nowrap;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.loopyqo-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.loopyqo-btn:active {
+  transform: scale(0.95);
+}
+
+/* A/B Labels */
+.loopyqo-btn-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.loopyqo-btn-a .loopyqo-btn-label {
+  color: var(--loopyqo-accent);
+}
+
+.loopyqo-btn-b .loopyqo-btn-label {
+  color: #60a5fa;
+}
+
+/* Loop button */
+.loopyqo-btn-loop {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  padding: 0;
+  border: 2px solid var(--loopyqo-border);
+  background: var(--loopyqo-input-bg);
+  color: var(--loopyqo-fg-muted);
+}
+
+.loopyqo-btn-loop:hover {
+  color: var(--loopyqo-fg);
+  border-color: var(--loopyqo-fg-muted);
+}
+
+.loopyqo-btn-loop.loopyqo-btn-active {
+  background: var(--loopyqo-accent-dim);
+  border-color: var(--loopyqo-accent);
+  color: var(--loopyqo-accent);
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.3);
+  animation: loopyqo-pulse 2s ease-in-out infinite;
+}
+
+/* Loop status dot */
+.loopyqo-loop-dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: transparent;
+  transition: all var(--loopyqo-transition);
+}
+
+.loopyqo-loop-dot.loopyqo-active {
+  background: var(--loopyqo-accent);
+  box-shadow: 0 0 6px var(--loopyqo-accent);
+}
+
+/* Save button */
+.loopyqo-btn-save {
+  color: var(--loopyqo-fg-muted);
+}
+
+.loopyqo-btn-save:hover {
+  color: var(--loopyqo-accent);
+  border-color: var(--loopyqo-accent-dim);
+}
+
+/* ─── Time Inputs ─── */
+.loopyqo-time-input {
+  width: 72px;
+  height: 26px;
+  padding: 0 6px;
+  background: var(--loopyqo-input-bg);
+  border: 1px solid var(--loopyqo-input-border);
+  border-radius: var(--loopyqo-radius);
+  color: var(--loopyqo-fg);
+  font-family: 'Geist Mono', 'SF Mono', 'Fira Code', monospace;
+  font-size: 11px;
+  text-align: center;
+  outline: none;
+  transition: all var(--loopyqo-transition);
+}
+
+.loopyqo-time-input:focus {
+  border-color: var(--loopyqo-accent);
+  background: rgba(74, 222, 128, 0.08);
+  box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.15);
+}
+
+/* ─── Number Inputs ─── */
+.loopyqo-num-input {
+  width: 44px;
+  height: 26px;
+  padding: 0 4px;
+  background: var(--loopyqo-input-bg);
+  border: 1px solid var(--loopyqo-input-border);
+  border-radius: var(--loopyqo-radius);
+  color: var(--loopyqo-fg);
+  font-family: var(--loopyqo-font);
+  font-size: 11px;
+  text-align: center;
+  outline: none;
+  transition: all var(--loopyqo-transition);
+  -moz-appearance: textfield;
+}
+
+.loopyqo-num-input::-webkit-inner-spin-button,
+.loopyqo-num-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.loopyqo-num-input:focus {
+  border-color: var(--loopyqo-accent);
+  box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.15);
+}
+
+/* ─── Labels ─── */
+.loopyqo-label {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.loopyqo-label-text {
+  font-size: 12px;
+  color: var(--loopyqo-fg-muted);
+  user-select: none;
+}
+
+/* ─── Select ─── */
+.loopyqo-select {
+  height: 26px;
+  padding: 0 6px;
+  background: var(--loopyqo-input-bg);
+  border: 1px solid var(--loopyqo-input-border);
+  border-radius: var(--loopyqo-radius);
+  color: var(--loopyqo-fg);
+  font-family: var(--loopyqo-font);
+  font-size: 11px;
+  outline: none;
+  cursor: pointer;
+  max-width: 140px;
+  transition: all var(--loopyqo-transition);
+}
+
+.loopyqo-select:focus {
+  border-color: var(--loopyqo-accent);
+}
+
+.loopyqo-select option {
+  background: var(--loopyqo-bg-solid);
+  color: var(--loopyqo-fg);
+}
+
+/* ─── Separator ─── */
+.loopyqo-separator {
+  color: var(--loopyqo-fg-muted);
+  font-size: 13px;
+  user-select: none;
+  opacity: 0.5;
+}
+
+/* ─── Rep Display ─── */
+.loopyqo-rep-display {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--loopyqo-accent);
+  min-width: 32px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Timeline Overlay ─── */
+.loopyqo-timeline-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  /* Behind YouTube's own markers */
+  overflow: hidden;
+}
+
+.loopyqo-segment-marker {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: var(--loopyqo-accent-dim);
+  border-radius: 2px;
+  transition: all var(--loopyqo-transition);
+  pointer-events: none;
+}
+
+.loopyqo-segment-marker.loopyqo-segment-active {
+  background: rgba(74, 222, 128, 0.55);
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.3);
+}
+
+/* ─── Animations ─── */
+@keyframes loopyqo-pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 12px rgba(74, 222, 128, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 20px rgba(74, 222, 128, 0.5);
+  }
+}
+
+@keyframes loopyqo-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.loopyqo-bar {
+  animation: loopyqo-slide-in 250ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
