@@ -35,7 +35,8 @@
   /* Space from video */
   margin-bottom: 12px;
   font-family: var(--loopyqo-font);
-  font-size: 12px;
+  font-size: 14px;
+  /* Increased from 12px */
   color: var(--loopyqo-fg);
   box-sizing: border-box;
   pointer-events: all;
@@ -49,15 +50,23 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 8px 16px;
+  flex-wrap: wrap;
+  /* Allow wrapping on small screens */
+  gap: 20px;
+  /* Increased from 12px */
+  padding: 12px 24px;
+  /* Increased from 8px 16px */
   background: var(--loopyqo-bg);
-  border: 1px solid var(--loopyqo-border);
-  border-radius: 16px;
+  border: 2px solid var(--loopyqo-border);
+  /* Increased from 1px */
+  border-radius: 20px;
+  /* More rounded for larger size */
   /* Rounded corners */
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  /* Stronger shadow */
+  transition: all var(--loopyqo-transition);
 }
 
 /* ─── Groups ─── */
@@ -79,17 +88,23 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  height: 28px;
-  min-width: 28px;
-  padding: 0 8px;
-  border: 1px solid var(--loopyqo-border);
+  gap: 8px;
+  /* Increased from 6px */
+  height: 38px;
+  /* Increased from 32px */
+  min-width: 38px;
+  padding: 0 16px;
+  /* Increased from 12px */
+  border: 2px solid var(--loopyqo-border);
+  /* Increased from 1.5px */
   border-radius: var(--loopyqo-radius);
   background: var(--loopyqo-input-bg);
   color: var(--loopyqo-fg);
   font-family: var(--loopyqo-font);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 13px;
+  /* Increased from 12px */
+  font-weight: 800;
+  /* Extra bold */
   cursor: pointer;
   transition: all var(--loopyqo-transition);
   outline: none;
@@ -125,11 +140,14 @@
 /* Loop button */
 .loopyqo-btn-loop {
   position: relative;
-  width: 36px;
-  height: 36px;
+  width: 48px;
+  /* Increased from 40px */
+  height: 48px;
+  /* Increased from 40px */
   border-radius: 50%;
   padding: 0;
-  border: 2px solid var(--loopyqo-border);
+  border: 2.5px solid var(--loopyqo-border);
+  /* Thicker ring */
   background: var(--loopyqo-input-bg);
   color: var(--loopyqo-fg-muted);
 }
@@ -176,15 +194,19 @@
 
 /* ─── Time Inputs ─── */
 .loopyqo-time-input {
-  width: 72px;
-  height: 26px;
-  padding: 0 6px;
+  width: 96px;
+  /* Increased from 84px */
+  height: 36px;
+  /* Increased from 30px */
+  padding: 0 10px;
   background: var(--loopyqo-input-bg);
-  border: 1px solid var(--loopyqo-input-border);
+  border: 2px solid var(--loopyqo-input-border);
+  /* Increased from 1.5px */
   border-radius: var(--loopyqo-radius);
   color: var(--loopyqo-fg);
   font-family: 'Geist Mono', 'SF Mono', 'Fira Code', monospace;
-  font-size: 11px;
+  font-size: 14px;
+  /* Increased from 12px */
   text-align: center;
   outline: none;
   transition: all var(--loopyqo-transition);
@@ -198,19 +220,25 @@
 
 /* ─── Number Inputs ─── */
 .loopyqo-num-input {
-  width: 44px;
-  height: 26px;
-  padding: 0 4px;
+  width: 56px;
+  /* Increased from 50px */
+  height: 36px;
+  /* Increased from 30px */
+  padding: 0 8px;
   background: var(--loopyqo-input-bg);
-  border: 1px solid var(--loopyqo-input-border);
+  border: 2px solid var(--loopyqo-input-border);
+  /* Increased from 1.5px */
   border-radius: var(--loopyqo-radius);
   color: var(--loopyqo-fg);
   font-family: var(--loopyqo-font);
-  font-size: 11px;
+  font-size: 14px;
+  /* Increased from 12px */
   text-align: center;
   outline: none;
   transition: all var(--loopyqo-transition);
   -moz-appearance: textfield;
+  appearance: textfield;
+  /* Added for standard compatibility */
 }
 
 .loopyqo-num-input::-webkit-inner-spin-button,
@@ -239,17 +267,21 @@
 
 /* ─── Select ─── */
 .loopyqo-select {
-  height: 26px;
-  padding: 0 6px;
+  height: 36px;
+  /* Increased from 30px */
+  padding: 0 12px;
   background: var(--loopyqo-input-bg);
-  border: 1px solid var(--loopyqo-input-border);
+  border: 2px solid var(--loopyqo-input-border);
+  /* Increased from 1.5px */
   border-radius: var(--loopyqo-radius);
   color: var(--loopyqo-fg);
   font-family: var(--loopyqo-font);
-  font-size: 11px;
+  font-size: 13px;
+  /* Increased from 12px */
   outline: none;
   cursor: pointer;
-  max-width: 140px;
+  max-width: 160px;
+  /* Increased from 140px */
   transition: all var(--loopyqo-transition);
 }
 
