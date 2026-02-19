@@ -66,6 +66,8 @@
   align-items: center;
   gap: 6px;
   flex-shrink: 0;
+  min-width: 0;
+  /* Prevent flex overflow */
 }
 
 .loopyqo-center {
@@ -334,4 +336,87 @@
 
 .loopyqo-bar {
   animation: loopyqo-slide-in 250ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* ─── Improved Responsive Queries ─── */
+
+/* 1. Desktop Small / Tablet (~1000px and below) */
+@media (max-width: 1000px) {
+  .loopyqo-bar-inner {
+    gap: 8px;
+    padding: 6px 12px;
+  }
+
+  .loopyqo-select {
+    max-width: 110px;
+  }
+}
+
+/* 2. Narrow Screens (~800px and below) - Hide some secondary text */
+@media (max-width: 800px) {
+  .loopyqo-label-text {
+    display: none;
+  }
+
+  .loopyqo-group {
+    gap: 4px;
+  }
+
+  .loopyqo-bar-inner {
+    gap: 6px;
+  }
+
+  .loopyqo-select {
+    max-width: 90px;
+  }
+
+  .loopyqo-btn-a .loopyqo-btn-label,
+  .loopyqo-btn-b .loopyqo-btn-label {
+    display: none;
+    /* Hide A/B text, keep color icons if any, or just compact */
+  }
+
+  .loopyqo-btn {
+    padding: 0 6px;
+  }
+}
+
+/* 3. Very Narrow / Mobile (~600px and below) - Compact Mode */
+@media (max-width: 650px) {
+  .loopyqo-bar-inner {
+    justify-content: space-around;
+  }
+
+  .loopyqo-select,
+  .loopyqo-btn-save {
+    display: none;
+    /* Accessible via sidepanel */
+  }
+
+  .loopyqo-time-input {
+    width: 60px;
+    font-size: 10px;
+  }
+
+  .loopyqo-num-input {
+    width: 36px;
+  }
+
+  .loopyqo-rep-display {
+    font-size: 10px;
+    min-width: 28px;
+  }
+}
+
+/* 4. Tiny Viewports - Fix possible overlap */
+@media (max-width: 450px) {
+  .loopyqo-bar-inner {
+    gap: 4px;
+    padding: 4px 8px;
+  }
+
+  .loopyqo-btn-loop {
+    width: 32px;
+    height: 32px;
+  }
 }
